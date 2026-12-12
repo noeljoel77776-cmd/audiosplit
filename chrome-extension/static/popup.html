@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AudioSplit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">AudioSplit</div>
+    <div id="status" class="status"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+  </header>
+
+  <div id="error" class="error" hidden></div>
+
+  <section class="current">
+    <div class="label">This tab</div>
+    <div class="tabline"><img id="curIcon" alt=""><span id="curTitle">—</span></div>
+    <div class="row">
+      <select id="curDevice" aria-label="Output device for this tab"></select>
+      <button id="curCapture" class="primary">Capture</button>
+    </div>
+    <div class="hint">Shortcut: ⌥⇧A captures / releases the current tab.</div>
+  </section>
+
+  <section>
+    <div class="label">Routed tabs <span id="count" class="count"></span></div>
+    <div id="streams"></div>
+    <div id="empty" class="empty">No tabs captured yet.</div>
+  </section>
+
+  <template id="streamTpl">
+    <div class="stream">
+      <div class="tabline"><img class="icon" alt=""><span class="title"></span><span class="state"></span></div>
+      <div class="meter"><div class="fill"></div></div>
+      <div class="row">
+        <select class="device" aria-label="Output device"></select>
+        <button class="mute" title="Mute">Mute</button>
+        <button class="stop" title="Stop capture">Stop</button>
+      </div>
+      <div class="row"><input class="volume" type="range" min="0" max="100" aria-label="Volume"><span class="vol"></span></div>
+      <div class="note"></div>
+    </div>
+  </template>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

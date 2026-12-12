@@ -1,0 +1,7 @@
+.build/
+node_modules/
+dist/
+.keys/key.pem
+.keys/pub.der
+.DS_Store
+.swiftpm/

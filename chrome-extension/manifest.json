@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "AudioSplit",
+  "version": "0.1.0",
+  "description": "Send each Chrome tab's audio to its own output device via the AudioSplit macOS app.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "nativeMessaging", "tabs", "activeTab"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "AudioSplit" },
+  "commands": {
+    "toggle-capture": {
+      "suggested_key": { "default": "Alt+Shift+A", "mac": "Alt+Shift+A" },
+      "description": "Capture / release the current tab's audio"
+    }
+  }
+}
